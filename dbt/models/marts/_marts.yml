@@ -105,3 +105,21 @@ models:
       - name: cumulative_share
         data_tests:
           - accepted_range: {min_value: 0, max_value: 1.000001}
+
+  - name: mart_transfer_coverage
+    description: "H3 - transfers to county stores vs county-store sales, item x year, same summer months each year. Cases."
+    data_tests:
+      - unique_combination_of_columns:
+          combination_of_columns: [year, item_key]
+    columns:
+      - name: item_key
+        data_tests:
+          - not_null
+          - relationships: {to: ref('dim_item'), field: item_key}
+      - name: supply_status
+        data_tests:
+          - not_null
+          - accepted_values: {values: ["under-supplied", "balanced", "over-supplied", "no store sales"]}
+      - name: months_short
+        data_tests:
+          - accepted_range: {min_value: 0, max_value: 3}
