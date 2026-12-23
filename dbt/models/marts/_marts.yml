@@ -123,3 +123,16 @@ models:
       - name: months_short
         data_tests:
           - accepted_range: {min_value: 0, max_value: 3}
+      
+  - name: mart_supplier_share
+    description: "H4 - store wine sales by supplier and where each item came from. Year x supplier x origin, Jun-Aug. Cases."
+    data_tests:
+      - unique_combination_of_columns:
+          combination_of_columns: [year, supplier_key, origin]
+    columns:
+      - name: supplier_key
+        data_tests:
+          - not_null
+      - name: origin
+        data_tests:
+          - accepted_values: {values: ["Own wines", "Formerly Constellation", "New since 2020", "From another supplier"]}
