@@ -136,3 +136,17 @@ models:
       - name: origin
         data_tests:
           - accepted_values: {values: ["Own wines", "Formerly Constellation", "New since 2020", "From another supplier"]}
+
+  - name: mart_store_sales_change
+    description: "H5 - same-wine vs range change in store wine sales, with licensee comparison. Item x channel x year, Jun-Aug. Cases."
+    data_tests:
+      - unique_combination_of_columns:
+          combination_of_columns: [item_key, channel, year]
+    columns:
+      - name: item_key
+        data_tests:
+          - not_null
+          - relationships: {to: ref('dim_item'), field: item_key}
+      - name: item_group
+        data_tests:
+          - accepted_values: {values: ["Sold both summers", "Only sold in 2019", "Only sold in 2026"]}
