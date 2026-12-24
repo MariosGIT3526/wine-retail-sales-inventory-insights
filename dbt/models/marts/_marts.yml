@@ -162,3 +162,15 @@ models:
       - name: order_status
         data_tests:
           - accepted_values: {values: ["Small seller", "Bought well under sales", "Bought well over sales", "In line"]}
+            
+  - name: mart_months_of_supply
+    description: "H2 - warehouse wine stock in cases vs monthly cases out, latest snapshot. Inventory converted from bottles."
+    columns:
+      - name: item_key
+        data_tests:
+          - unique
+          - not_null
+          - relationships: {to: ref('dim_item'), field: item_key}
+      - name: supply_band
+        data_tests:
+          - accepted_values: {values: ["Under 2 weeks", "2 weeks to 2 months", "2 to 3 months", "Over 3 months", "Not moving"]}
