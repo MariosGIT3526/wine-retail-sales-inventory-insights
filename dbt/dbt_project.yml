@@ -25,6 +25,7 @@ models:
     marts:
       +schema: marts
       +materialized: table
+      +post-hook: "analyze {{ this }}"
 
 seeds:
   abs_wine:
