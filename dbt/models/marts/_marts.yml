@@ -150,3 +150,15 @@ models:
       - name: item_group
         data_tests:
           - accepted_values: {values: ["Sold both summers", "Only sold in 2019", "Only sold in 2026"]}
+            
+  - name: mart_purchase_match
+    description: "H6 - wine purchases vs demand by item, average cases per month. Orders Sep-Nov 2026."
+    columns:
+      - name: item_key
+        data_tests:
+          - unique
+          - not_null
+          - relationships: {to: ref('dim_item'), field: item_key}
+      - name: order_status
+        data_tests:
+          - accepted_values: {values: ["Small seller", "Bought well under sales", "Bought well over sales", "In line"]}
