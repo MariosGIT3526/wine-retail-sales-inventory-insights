@@ -72,7 +72,7 @@ models:
           - accepted_range: {min_value: 0, config: {severity: warn}}
 
   - name: fct_inventory_daily
-    description: "Daily on-hand snapshot (periodic snapshot fact). Grain: item x day. Quantity unit undocumented."
+    description: "Daily on-hand snapshot (periodic snapshot fact). Grain: item x day. Quantity in bottles (inferred, data-quality log #7)."
     data_tests:
       - unique_combination_of_columns:
           combination_of_columns: [snapshot_date, item_key]

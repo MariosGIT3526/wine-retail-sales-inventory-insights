@@ -1,5 +1,5 @@
 -- One row per item per snapshot day. Quantity unit is NOT documented by the county
--- (data-quality log #7: likely bottles, while sales/purchases are cases).
+-- (data-quality log #7: resolved as bottles, in whole cases, while sales/purchases are cases).
 with source as (
     select * from {{ source('raw', 'inventory') }}
 )

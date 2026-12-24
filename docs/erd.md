@@ -76,7 +76,7 @@ erDiagram
 |---|---|---|---|
 | `fct_sales_monthly` | item × supplier × month | cases | transaction (monthly) |
 | `fct_purchases_monthly` | item × vendor × month | cases | transaction (monthly) |
-| `fct_inventory_daily` | item × day | **undocumented** (log #7) | periodic snapshot |
+| `fct_inventory_daily` | item × day | bottles (inferred, log #7) | periodic snapshot |
 | `snapshots.snap_item_attributes` | item × version | — | SCD type 2 |
 
 Power BI connects to the `marts` schema only. Relationships are one-to-many, single direction, dimension → fact.
