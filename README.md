@@ -67,6 +67,21 @@ Two dbt models began timing out after the pipeline grew. Tables are rebuilt dail
 no planner statistics for the new ones, so it chose slow query plans. I added an `ANALYZE` step after
 each table is built. In a test on 342,000 rows, one model went from over 60 seconds to under 1 second.
 
+### Row-level security
+
+Managers only see their own category. One dynamic role matches the signed-in user's email to an access
+table (`rls_category_access`), so adding a user means adding a row, not a new role. Access is by category
+because the county's data has no store column. The emails are examples.
+
+The same table, viewed as two different managers:
+
+![Viewed as the wine manager: only wine sales are visible](docs/images/rls-wine-manager.png)
+
+![Viewed as the beer manager: only beer and keg sales are visible](docs/images/rls-beer-manager.png)
+
+**Limit:** Power BI enforces this for viewers of a published report. Anyone who opens the `.pbix` file
+directly can see all the data, which is public.
+
 ## Data sources
 
 | Dataset | Socrata ID | Upstream behavior | Grain | Units |
@@ -188,7 +203,7 @@ extract/        Socrata client, extract, load, CSV backfill
 landing/        dated raw files (inventory, purchases); sales is re-pullable and not committed
 dbt/            models/{staging,intermediate,marts}, snapshots, seeds, tests
 data/manual_exports/  original CSVs downloaded by hand from the county portal (kept as-is)
-powerbi/        RLS notes (the Power BI files are kept private)
+powerbi/        MarylandDashboard.pbix and RLS notes
 docs/           dashboard PDF and images, SETUP.md, data_quality_log.md, erd.md
 ```
 

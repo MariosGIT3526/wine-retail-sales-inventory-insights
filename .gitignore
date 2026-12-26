@@ -18,8 +18,9 @@ dbt/.user.yml
 # power bi temp files
 powerbi/*.pbix.bak
 
-# power bi files are kept private; the dashboard is shared as a PDF
+# only the finished report is shared; other power bi files stay private
 *.pbix
+!powerbi/MarylandDashboard.pbix
 *.pbip
 *.Report/
 *.SemanticModel/
